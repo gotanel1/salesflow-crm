@@ -11,6 +11,8 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
 use Laravel\Jetstream\HasProfilePhoto;
 use Laravel\Sanctum\HasApiTokens;
 
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
 class User extends Authenticatable
 {
     use HasApiTokens;
@@ -76,5 +78,10 @@ class User extends Authenticatable
     public function isSales(): bool
     {
         return $this->role === 'sales';
+    }
+
+    public function customer(): HasMany
+    {
+        return $this->hasMany(Customer::class, 'owner_id');
     }
 }
