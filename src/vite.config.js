@@ -8,6 +8,9 @@ export default defineConfig({
         port: 5173,
         strictPort: true,
         origin: 'http://localhost:5173',
+        cors: {
+            origin: ['http://localhost:8000', 'http://127.0.0.1:8000'],
+        },
         hmr: {
             host: 'localhost',
             port: 5173,
