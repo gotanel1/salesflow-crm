@@ -1,0 +1,7 @@
+*prd.md
+*learning.md
+
+.git
+node_modules
+vendor
+.env
